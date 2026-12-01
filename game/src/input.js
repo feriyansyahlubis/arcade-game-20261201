@@ -11,6 +11,7 @@ export class Input {
     this.mouseX = null;   // canvas-space coordinates, null until moved
     this.mouseY = null;
     this.mouseDown = false;
+    this.spaceHeld = false;
     this.pressed = new Set(); // edge-triggered keys, consumed by the game
     this._canvas = canvas;
 
@@ -21,7 +22,7 @@ export class Input {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') this.right = true;
       if (e.code === 'ArrowUp' || e.code === 'KeyW') this.up = true;
       if (e.code === 'ArrowDown' || e.code === 'KeyS') this.down = true;
-      if (e.code === 'Space') { this.firing = true; e.preventDefault(); }
+      if (e.code === 'Space') { this.firing = true; this.spaceHeld = true; e.preventDefault(); }
       if (e.code === 'ArrowUp' || e.code === 'ArrowDown') e.preventDefault();
     });
     window.addEventListener('keyup', (e) => {
@@ -29,7 +30,7 @@ export class Input {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') this.right = false;
       if (e.code === 'ArrowUp' || e.code === 'KeyW') this.up = false;
       if (e.code === 'ArrowDown' || e.code === 'KeyS') this.down = false;
-      if (e.code === 'Space') this.firing = false;
+      if (e.code === 'Space') { this.spaceHeld = false; if (!this.mouseDown) this.firing = false; }
     });
     canvas.addEventListener('mousemove', (e) => {
       const r = canvas.getBoundingClientRect();
@@ -46,13 +47,9 @@ export class Input {
     });
     window.addEventListener('mouseup', () => {
       this.mouseDown = false;
-      if (!this._spaceHeld()) this.firing = false;
+      if (!this.spaceHeld) this.firing = false;
     });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  }
-
-  _spaceHeld() {
-    return false; // Space state is tracked by keydown/keyup above; mouse release alone stops firing.
   }
 
   // True once for the frame the key (or click) went down, then cleared.

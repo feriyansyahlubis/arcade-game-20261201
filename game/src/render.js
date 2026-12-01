@@ -105,13 +105,15 @@ function drawShard(ctx, e) {
     ctx.beginPath();
     ctx.arc(0, 0, e.radius * 0.28, 0, Math.PI * 2);
     ctx.fill();
-    // Health bar under the boss.
+    ctx.restore();
+    // Health bar, drawn unrotated so it always reads as a bar.
     ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(-40, e.radius + 10, 80, 6);
+    ctx.fillRect(e.x - 40, e.y + e.radius + 10, 80, 6);
     ctx.fillStyle = '#ff5d5d';
-    ctx.fillRect(-40, e.radius + 10, 80 * Math.max(0, e.hp / e.maxHp), 6);
-  } else {
-    // Jagged crystal: a 5-point star of random-ish fixed radii.
+    ctx.fillRect(e.x - 40, e.y + e.radius + 10, 80 * Math.max(0, e.hp / e.maxHp), 6);
+    return;
+  }
+  // Jagged crystal: a 5-point star of random-ish fixed radii.
     const spikes = e.kind === 'splitter' ? 6 : 5;
     for (let i = 0; i < spikes * 2; i++) {
       const a = (i / (spikes * 2)) * Math.PI * 2;
@@ -127,7 +129,6 @@ function drawShard(ctx, e) {
     ctx.beginPath();
     ctx.arc(-e.radius * 0.25, -e.radius * 0.25, e.radius * 0.2, 0, Math.PI * 2);
     ctx.fill();
-  }
   ctx.restore();
 }
 

@@ -365,6 +365,9 @@ function handleKeys() {
 // renders of the game's own code, used only for the entry's screenshots.
 applyShot(state, { startGame, gameOver });
 
+// Read-only handle for play-testing and debugging (does not affect play).
+window.__novaSalvage = state;
+
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
